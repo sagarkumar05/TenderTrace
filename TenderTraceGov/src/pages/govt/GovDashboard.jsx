@@ -6,6 +6,7 @@ import CompletedProjectsModal from './CompletedProjectsModal'
 import ComplaintDetailsModal from './ComplaintDetailsModal'
 
 const GovDashboard = () => {
+<<<<<<< Updated upstream
   const [projects, setProjects] = useState([]);
   const [complaints, setComplaints] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -15,6 +16,30 @@ const GovDashboard = () => {
   
   const [selectedComplaint, setSelectedComplaint] = useState(null);
   const [complaintModalOpen, setComplaintModalOpen] = useState(false);
+=======
+  const [projects, setProjects] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isBillModalOpen, setIsBillModalOpen] = useState(false)
+  const [isCompletedModalOpen, setIsCompletedModalOpen] = useState(false)
+  const [openDropdownId, setOpenDropdownId] = useState(null)
+
+  //  FETCH DATA
+  const fetchTenders = async () => {
+    try {
+      const res = await fetch("http://localhost:5000/api/tender/all") // ✅ FIXED URL
+      const data = await res.json()
+
+      // safety fallback
+      setProjects(Array.isArray(data) ? data : [])
+    } catch (err) {
+      console.error("Error fetching tenders:", err)
+    } finally {
+      setLoading(false)
+    }
+  }
+>>>>>>> Stashed changes
 
   useEffect(() => {
     fetch('http://localhost:5000/api/tenders/all')
@@ -37,6 +62,7 @@ const GovDashboard = () => {
     return () => clearInterval(interval);
   }, []);
 
+<<<<<<< Updated upstream
   const handleUpdateTenderSubmit = async (newProject) => {
     try {
       const res = await fetch('http://localhost:5000/api/tenders', {
@@ -52,6 +78,42 @@ const GovDashboard = () => {
     } catch (error) {
       console.error(error);
       alert('Failed to update tender details.');
+=======
+  // CREATE TENDER
+  const handleUpdateTenderSubmit = async (newProject) => {
+    try {
+      const res = await fetch("http://localhost:5000/api/tender/create", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          id: newProject.id,
+          tenderName: newProject.tenderName,
+          companyName: newProject.companyName,
+          email: newProject.email,
+          budget: parseInt(newProject.budget),
+          timePeriod: newProject.timePeriod,
+          location: newProject.locationInfo
+        })
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        alert(data.message || "Error creating tender")
+        return
+      }
+
+      alert(`Tender Created!\nID: ${data.tenderId}\nPassword: ${data.password}`)
+
+      fetchTenders()
+      setIsModalOpen(false)
+
+    } catch (err) {
+      console.error(err)
+      alert("Server error")
+>>>>>>> Stashed changes
     }
   }
 
@@ -75,10 +137,17 @@ const GovDashboard = () => {
     }
   }
 
+<<<<<<< Updated upstream
   // Dynamic statistics calculations
   const totalTendersCount = projects.length + 137; // keep original base number approximately
   const inProgressCount = projects.filter(p => p.status === 'In Progress').length + 84; 
   const completedCount = projects.filter(p => p.status === 'Completed').length + 44;
+=======
+  //  REAL STATS
+  const totalTendersCount = projects.length
+  const inProgressCount = projects.filter(p => p.status === 'In Progress').length
+  const completedCount = projects.filter(p => p.status === 'Completed').length
+>>>>>>> Stashed changes
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans pb-12">
@@ -161,6 +230,7 @@ const GovDashboard = () => {
             </div>
           </div>
 
+<<<<<<< Updated upstream
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             {projects.map((project, index) => (
               <div key={project.id || index} className="bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col group">
@@ -181,6 +251,36 @@ const GovDashboard = () => {
                     <div>
                       <p className="text-gray-500 text-xs uppercase tracking-wider mb-1 font-semibold flex items-center"><i className="ri-calendar-2-line mr-1 text-gray-400"></i> Date</p>
                       <p className="font-semibold text-gray-800">{project.date}</p>
+=======
+                  <div className="p-6">
+                    <div className="flex justify-between mb-4">
+                      <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-1 rounded">{project.id}</span>
+
+                      <div className="relative">
+                        <span
+                          onClick={() =>
+                            setOpenDropdownId(openDropdownId === project.id ? null : project.id)
+                          }
+                          className={`cursor-pointer text-xs px-3 py-1 rounded ${getStatusBadgeColor(project.status)}`}
+                        >
+                          {project.status}
+                        </span>
+
+                        {openDropdownId === project.id && (
+                          <div className="absolute right-0 mt-2 w-40 bg-white border rounded shadow-lg z-50">
+                            {['Pending', 'In Progress', 'Under Review', 'Completed'].map(status => (
+                              <div
+                                key={status}
+                                onClick={() => handleStatusChange(project.id, status)}
+                                className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-sm"
+                              >
+                                {status}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+>>>>>>> Stashed changes
                     </div>
                     <div>
                       <p className="text-gray-500 text-xs uppercase tracking-wider mb-1 font-semibold flex items-center"><i className="ri-money-rupee-circle-line mr-1 text-gray-400"></i> Budget</p>
@@ -310,4 +410,258 @@ const GovDashboard = () => {
   )
 }
 
+<<<<<<< Updated upstreamimport React, { useState, useEffect } from 'react'
+import GovNavbar from './GovNavbar'
+import UpdateTenderModal from './UpdateTenderModal'
+import AddBillModal from './AddBillModal'
+import CompletedProjectsModal from './CompletedProjectsModal'
+import ComplaintDetailsModal from './ComplaintDetailsModal'
+
+const GovDashboard = () => {
+  const [projects, setProjects] = useState([])
+  const [complaints, setComplaints] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isBillModalOpen, setIsBillModalOpen] = useState(false)
+  const [isCompletedModalOpen, setIsCompletedModalOpen] = useState(false)
+  const [openDropdownId, setOpenDropdownId] = useState(null)
+
+  const [selectedComplaint, setSelectedComplaint] = useState(null)
+  const [complaintModalOpen, setComplaintModalOpen] = useState(false)
+
+  // FETCH TENDERS
+  const fetchTenders = async () => {
+    try {
+      const res = await fetch('http://localhost:5000/api/tenders/all')
+      const data = await res.json()
+
+      setProjects(Array.isArray(data) ? data : [])
+    } catch (err) {
+      console.error('Error fetching tenders:', err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchTenders()
+
+    // LOAD COMPLAINTS
+    const loadComplaints = () => {
+      fetch('http://localhost:5000/api/complaints')
+        .then(res => res.json())
+        .then(data => setComplaints(data))
+        .catch(err => console.error('Error fetching complaints:', err))
+    }
+
+    loadComplaints()
+
+    const interval = setInterval(loadComplaints, 5000)
+
+    return () => clearInterval(interval)
+  }, [])
+
+  // CREATE / UPDATE TENDER
+  const handleUpdateTenderSubmit = async (newProject) => {
+    try {
+      const res = await fetch('http://localhost:5000/api/tenders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(newProject)
+      })
+
+      if (!res.ok) throw new Error('Failed to create tender')
+
+      const savedProject = await res.json()
+
+      setProjects([savedProject, ...projects])
+
+      alert('Tender Details Updated Successfully!')
+
+      setIsModalOpen(false)
+
+    } catch (error) {
+      console.error(error)
+      alert('Failed to update tender details.')
+    }
+  }
+
+  const handleAddBillSubmit = () => {
+    alert('Bill Added Successfully!')
+    setIsBillModalOpen(false)
+  }
+
+  const handleStatusChange = (projectId, newStatus) => {
+    setProjects(
+      projects.map(p =>
+        p.id === projectId
+          ? { ...p, status: newStatus }
+          : p
+      )
+    )
+
+    setOpenDropdownId(null)
+  }
+
+  const getStatusBadgeColor = (status) => {
+    switch (status) {
+      case 'In Progress':
+        return 'bg-yellow-100 text-yellow-800 border-yellow-200'
+
+      case 'Completed':
+        return 'bg-green-100 text-green-800 border-green-200'
+
+      case 'Under Review':
+        return 'bg-blue-100 text-blue-800 border-blue-200'
+
+      case 'Pending':
+        return 'bg-orange-100 text-orange-800 border-orange-200'
+
+      default:
+        return 'bg-gray-100 text-gray-800 border-gray-200'
+    }
+  }
+
+  // STATS
+  const totalTendersCount = projects.length
+
+  const inProgressCount = projects.filter(
+    p => p.status === 'In Progress'
+  ).length
+
+  const completedCount = projects.filter(
+    p => p.status === 'Completed'
+  ).length
+
+  return (
+    <div className="min-h-screen bg-gray-50 font-sans pb-12">
+      <GovNavbar
+        onOpenModal={() => setIsModalOpen(true)}
+        onOpenBillModal={() => setIsBillModalOpen(true)}
+      />
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
+
+        <div className="mb-8 flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+          <div>
+            <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+              Government Dashboard
+            </h1>
+
+            <p className="mt-2 text-gray-600 text-lg">
+              Overview of all active tenders, assigned projects,
+              and contractor progress.
+            </p>
+          </div>
+        </div>
+
+        {/* STATS */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-10">
+
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 border-l-4 border-l-blue-500">
+            <p className="text-sm text-gray-500 font-semibold uppercase">
+              Total Tenders
+            </p>
+
+            <p className="text-4xl font-bold text-gray-800 mt-2">
+              {totalTendersCount}
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 border-l-4 border-l-yellow-500">
+            <p className="text-sm text-gray-500 font-semibold uppercase">
+              In Progress
+            </p>
+
+            <p className="text-4xl font-bold text-gray-800 mt-2">
+              {inProgressCount}
+            </p>
+          </div>
+
+          <div
+            onClick={() => setIsCompletedModalOpen(true)}
+            className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 border-l-4 border-l-green-500 cursor-pointer"
+          >
+            <p className="text-sm text-gray-500 font-semibold uppercase">
+              Completed
+            </p>
+
+            <p className="text-4xl font-bold text-gray-800 mt-2">
+              {completedCount}
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 border-l-4 border-l-red-500">
+            <p className="text-sm text-gray-500 font-semibold uppercase">
+              Flagged Delays
+            </p>
+
+            <p className="text-4xl font-bold text-gray-800 mt-2">
+              11
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 border-l-4 border-l-red-600">
+            <p className="text-sm text-gray-500 font-semibold uppercase">
+              Citizen Complaints
+            </p>
+
+            <p className="text-4xl font-bold text-gray-800 mt-2">
+              {complaints.length}
+            </p>
+          </div>
+        </div>
+
+      </main>
+
+      <UpdateTenderModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSubmit={handleUpdateTenderSubmit}
+      />
+
+      <AddBillModal
+        isOpen={isBillModalOpen}
+        onClose={() => setIsBillModalOpen(false)}
+        onSubmit={handleAddBillSubmit}
+      />
+
+      <CompletedProjectsModal
+        isOpen={isCompletedModalOpen}
+        onClose={() => setIsCompletedModalOpen(false)}
+        projects={projects}
+      />
+
+      <ComplaintDetailsModal
+        isOpen={complaintModalOpen}
+        onClose={() => setComplaintModalOpen(false)}
+        complaint={selectedComplaint}
+        project={
+          selectedComplaint
+            ? projects.find(
+                p =>
+                  String(p.id || p._id) ===
+                  String(selectedComplaint.tenderId)
+              )
+            : null
+        }
+      />
+    </div>
+  )
+}
+
+export default GovDashboard
+=======
+const StatCard = ({ title, value, icon, color, onClick }) => (
+  <div onClick={onClick} className={`bg-white p-6 rounded-xl border-l-4 border-${color}-500 cursor-pointer`}>
+    <p className="text-sm">{title}</p>
+    <p className="text-3xl font-bold">{value}</p>
+    <i className={`${icon}`}></i>
+  </div>
+)
+
+>>>>>>> Stashed changes
 export default GovDashboard
