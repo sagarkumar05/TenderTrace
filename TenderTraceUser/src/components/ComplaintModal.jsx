@@ -149,4 +149,8 @@ const ComplaintModal = ({ isOpen, onClose, tenderTitle, tenderId }) => {
   );
 };
 
+<<<<<<< HEAD
 export default ComplaintModal;
+=======
+export default ComplaintModal;
+>>>>>>> update

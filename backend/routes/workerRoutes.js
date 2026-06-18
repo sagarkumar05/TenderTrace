@@ -1,36 +1,70 @@
 import express from "express";
-import Worker from "../models/Worker.js";
+import multer from "multer";
+import Worker from "../models/Worker.js"; 
 
 const router = express.Router();
 
-// Get all workers for a specific project workspace
-router.get("/project/:tenderId", async (req, res) => {
+const storage = multer.memoryStorage();
+const upload = multer({ storage: storage });
+
+// GET: Fetch all workers for a specific tender/project ID
+router.get("/project/:id", async (req, res) => {
   try {
-    const workers = await Worker.find({ tenderId: req.params.tenderId }).sort({ createdAt: -1 });
+    const workers = await Worker.find({ tenderId: req.params.id }).sort({ createdAt: -1 });
     res.json(workers);
-  } catch (error) {
-    res.status(500).json({ message: "Server Error" });
+  } catch (err) {
+    res.status(500).json({ error: "Failed to retrieve workforce profiles." });
   }
 });
 
-// Register a new worker
-router.post("/", async (req, res) => {
+// POST: Add a new worker 
+router.post("/", upload.single("imageFile"), async (req, res) => {
   try {
-    const worker = new Worker(req.body);
-    const createdWorker = await worker.save();
-    res.status(201).json(createdWorker);
-  } catch (error) {
-    res.status(400).json({ message: "Invalid Worker Data", error });
+    const { name, mobile, aadhaar, designation, address, tenderId } = req.body;
+
+    let imageUrl = "";
+    if (req.file) {
+      const base64Image = req.file.buffer.toString("base64");
+      imageUrl = `data:${req.file.mimetype};base64,${base64Image}`;
+    }
+
+    const newWorker = new Worker({
+      name,
+      mobile,
+      aadhaar,
+      designation,
+      address,
+      tenderId,
+      imageUrl 
+    });
+
+    const savedWorker = await newWorker.save();
+    res.status(201).json(savedWorker);
+  } catch (err) {
+    console.error("Database save exception tracking layout:", err);
+    res.status(500).json({ error: "Failed to securely write profile to system nodes." });
   }
 });
 
-// Delete a worker (optional utility)
-router.delete("/:id", async (req, res) => {
+// NEW POST endpoint: Updates all matching workers inside MongoDB directly 
+router.post("/submit-attendance-summary", async (req, res) => {
   try {
-    await Worker.findByIdAndDelete(req.params.id);
-    res.json({ message: "Worker removed successfully" });
-  } catch (error) {
-    res.status(500).json({ message: "Server error deleting worker" });
+    const { tenderId } = req.body;
+
+    if (!tenderId) {
+      return res.status(400).json({ error: "Missing active project Tender ID parameters." });
+    }
+
+    // Set workforce records associated with this context segment to present status inside MongoDB
+    await Worker.updateMany(
+      { tenderId: tenderId },
+      { $set: { isPresentToday: true } }
+    );
+
+    res.status(200).json({ success: true, message: "Attendance registers updated successfully!" });
+  } catch (err) {
+    console.error("MongoDB verification exception:", err);
+    res.status(500).json({ error: "Internal server infrastructure sync layout error." });
   }
 });
 
