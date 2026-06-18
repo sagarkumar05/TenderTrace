@@ -33,8 +33,8 @@ const stateDistrictMap = {
   ],
 
   Delhi: [
-    "New Delhi", "Central Delhi", "North Delhi",
-    "South Delhi", "East Delhi", "West Delhi"
+    "New Delhi", "Central", "North",
+    "South", "East", "West"
   ],
 
   Maharashtra: [
@@ -121,6 +121,7 @@ const Rightcontenttop = () => {
 
   return (
     <section className="h-[520px] mt-10 rounded-2xl overflow-hidden bg-cover bg-center flex flex-col"
+<<<<<<< HEAD
 import React, { useState } from 'react'
 
 const stateCityData = {
@@ -195,6 +196,8 @@ const Rightcontenttop = () => {
   return (
     <section
       className="min-h-[520px] h-auto pb-8 pt-10 mt-10 flex justify-center items-start bg-cover bg-center rounded-2xl overflow-hidden bg-no-repeat transition-all duration-500"
+=======
+>>>>>>> update
       style={{
         backgroundImage:
           "url('https://images.unsplash.com/photo-1485083269755-a7b559a4fe5e')"
@@ -226,7 +229,7 @@ const Rightcontenttop = () => {
             }}
             className="w-[200px] px-4 py-3 rounded-2xl border bg-white"
           >
-            <option value="">Select State</option>
+            <option value="" >Select State</option>
             {Object.keys(stateDistrictMap).map((s) => (
               <option key={s} value={s}>{s}</option>
             ))}
@@ -252,6 +255,7 @@ const Rightcontenttop = () => {
             className="px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold"
           >
             Search
+<<<<<<< HEAD
         <h1 className="text-[48px] font-bold text-white drop-shadow-lg">
           Find Your Nearest Tender Details
         </h1>
@@ -289,40 +293,11 @@ const Rightcontenttop = () => {
             disabled={isSearching}
             className="h-[45px] w-[140px] bg-blue-600 text-white rounded-xl font-bold shadow-lg transition-all duration-300 hover:bg-blue-700 hover:scale-[1.05] active:scale-[0.95] cursor-pointer flex items-center justify-center gap-2">
             {isSearching ? <i className="ri-loader-4-line animate-spin text-xl"></i> : <><i className="ri-search-line"></i> Search</>}
+=======
+>>>>>>> update
           </button>
 
         </div>
-
-        {/* Dynamic Search Results Pane */}
-        {searchResults !== null && (
-          <div className="mt-6 w-[800px] bg-white/95 backdrop-blur-3xl rounded-2xl shadow-2xl border border-gray-200 overflow-hidden text-left animate-fade-in-down mb-6">
-            <div className="bg-gray-50 border-b border-gray-200 px-6 py-4 flex justify-between items-center">
-               <h3 className="font-bold text-gray-800">Results for: <span className="text-blue-600">{selectedCity}, {selectedState}</span></h3>
-               <span className="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full">{searchResults.length} Tenders Found</span>
-            </div>
-            <div className="max-h-[300px] overflow-y-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-              <style>{`
-                div::-webkit-scrollbar { display: none; }
-              `}</style>
-              {searchResults.length === 0 ? (
-                 <div className="py-10 text-center text-gray-500 font-medium bg-white">No projects found currently matching this location.</div>
-              ) : (
-                <div className="divide-y divide-gray-100 bg-white">
-                  {searchResults.map(tender => (
-                    <div key={tender._id || tender.id} className="p-5 hover:bg-blue-50 transition-colors flex justify-between items-center group cursor-pointer">
-                      <div>
-                        <span className={`text-[10px] font-bold uppercase tracking-wider ${tender.status === 'Completed' ? 'text-green-600 bg-green-50 border-green-100' : 'text-blue-600 bg-blue-50 border-blue-100'} border px-2 py-0.5 rounded-md mb-1.5 inline-block`}>{tender.status}</span>
-                        <h4 className="font-bold text-gray-900 group-hover:text-blue-700 transition-colors text-sm line-clamp-1 pr-4">{tender.tenderName}</h4>
-                        <p className="text-xs text-gray-500 mt-1 flex items-center font-medium"><i className="ri-building-4-line mr-1 text-gray-400"></i> {tender.companyName} <span className="mx-2 text-gray-300">|</span> <i className="ri-money-rupee-circle-line mr-1 text-gray-400"></i> {tender.budget}</p>
-                      </div>
-                      <i className="ri-arrow-right-s-line text-2xl text-gray-300 group-hover:text-blue-500 transition-colors transform group-hover:translate-x-1"></i>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        )}
       </div>
 
       {/* TABS */}
