@@ -50,6 +50,7 @@ const Home = () => {
   return (
     <>
       <Section1 />
+<<<<<<< HEAD
 
       {/* 🚀 PASS REAL DATA TO BOTH SECTIONS */}
       <Section2 tenders={tenders} />
@@ -59,6 +60,10 @@ const Home = () => {
         bills={bills}
         loading={loading}
       />
+=======
+      <Section2 users={users} />
+      <Section3 />
+>>>>>>> b28897f4c6b1b26cffa89780bfce76cd73dfa619
     </>
   )
 }

@@ -11,8 +11,12 @@ import ConstructorLogin from './pages/cons/ConstructorLogin'
 
 import GovDashboard from './pages/govt/GovDashboard'
 import ConstructorDashboard from './pages/cons/ConstructorDashboard'
+<<<<<<< HEAD
 import ConstructorProjectSpace from "./pages/cons/ConstructorProjectSpace"
 import WorkerDetails from './pages/cons/WorkerDetails'
+=======
+import ConstructorProjectSpace from './pages/cons/ConstructorProjectSpace'
+>>>>>>> b28897f4c6b1b26cffa89780bfce76cd73dfa619
 
 const App = () => {
   return (
@@ -65,6 +69,10 @@ const App = () => {
           </>
         } />
 
+<<<<<<< HEAD
+=======
+      </Routes>
+>>>>>>> b28897f4c6b1b26cffa89780bfce76cd73dfa619
 
         <Route path="/worker-details/:id" element={
           <>

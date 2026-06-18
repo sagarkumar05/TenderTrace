@@ -19,9 +19,12 @@ const tenderSchema = new mongoose.Schema({
   status: {
     type: String,
     default: "Pending"
+<<<<<<< HEAD
   },
   pin: {
     type: String
+=======
+>>>>>>> b28897f4c6b1b26cffa89780bfce76cd73dfa619
   }
 }, { timestamps: true });
 

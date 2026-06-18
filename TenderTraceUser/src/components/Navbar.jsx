@@ -39,6 +39,7 @@ const Navbar = () => {
           </span>
         </span>
       </div>
+<<<<<<< HEAD
 
       {/* Buttons */}
       <div className="flex items-center gap-2">
@@ -73,6 +74,9 @@ const Navbar = () => {
         </button>
       </div>
     </div>
+=======
+    </nav>
+>>>>>>> b28897f4c6b1b26cffa89780bfce76cd73dfa619
   )
 }
 

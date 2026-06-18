@@ -274,11 +274,17 @@ const ConstructorProjectSpace = () => {
             </div>
             
             <div className="flex items-center space-x-4">
+<<<<<<< HEAD
               <button onClick={() => setShowFormModal(true)} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center shadow-lg">
                 <i className="ri-user-add-line mr-2"></i>Add Workers
               </button>
               <button onClick={() => navigate('/constructor-dashboard')} className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center shadow-lg">
                 <i className="ri-logout-box-r-line mr-2"></i>Exit
+=======
+              <span className="text-sm text-gray-400 hidden md:block"><i className="ri-shield-check-fill mr-1 text-green-400"></i> Secure Database Sync</span>
+              <button onClick={() => navigate('/')} className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center shadow-lg">
+                <i className="ri-logout-box-r-line mr-2"></i> Logout
+>>>>>>> b28897f4c6b1b26cffa89780bfce76cd73dfa619
               </button>
             </div>
           </div>
@@ -662,4 +668,8 @@ const ConstructorProjectSpace = () => {
   
 };
 
+<<<<<<< HEAD
 export default ConstructorProjectSpace;
+=======
+export default ConstructorProjectSpace;
+>>>>>>> b28897f4c6b1b26cffa89780bfce76cd73dfa619
